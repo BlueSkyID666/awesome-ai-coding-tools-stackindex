@@ -5,6 +5,8 @@
 
 Find AI tools for working on real codebases, from tracing an unfamiliar function to fixing a failing build. Each entry links to the project or its official documentation.
 
+⭐ **Found this list useful?** Star the repository to support its continued maintenance and easily find it again.
+
 > **Sponsor this directory** · [Ask about the top placement](https://github.com/stackindex/awesome-ai-coding-tools/issues/new?template=sponsorship.yml) (public inquiry). Paid placements carry an **Ad** label. [Sponsorship policy](CONTRIBUTING.md#sponsorship)
 
 ## Find a tool
