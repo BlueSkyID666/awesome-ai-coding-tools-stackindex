@@ -1,0 +1,41 @@
+name: Welcome contributors
+
+on:
+  pull_request_target:
+    types: [opened]
+
+# Use the base branch workflow for forks. Never check out or run PR code here.
+permissions:
+  issues: write
+
+concurrency:
+  group: welcome-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    if: github.event.pull_request.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Thank the contributor once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          existing=$(gh api --paginate "$comments?per_page=100" --jq '
+            .[] | select(.user.login == "github-actions[bot]" and
+              (.body | contains("<!-- stackindex-pr-welcome -->"))) | .id')
+          if [[ -n "$existing" ]]; then
+            exit 0
+          fi
+
+          gh api --method POST "$comments" --silent -f body="$(cat <<'MESSAGE'
+          <!-- stackindex-pr-welcome -->
+          Thanks for contributing to this directory! A maintainer will review your pull request.
+
+          ⭐ If you find this list useful, consider starring the repository. Stars are entirely optional and have no effect on review or acceptance.
+          MESSAGE
+          )"
