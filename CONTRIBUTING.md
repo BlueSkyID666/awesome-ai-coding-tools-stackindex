@@ -34,7 +34,7 @@ Submitting your tool? We appreciate a star if you find this directory valuable. 
 
 Include your evidence link and the date you checked it in the pull request. You can also [suggest a tool](https://github.com/stackindex/awesome-ai-coding-tools/issues/new?template=suggest-a-tool.md) or report a broken link in an issue.
 
-Automated checks cover formatting, duplicates, ordering and links. The maintainer reviews submissions and decides whether to merge. Approval can be required again when the proposed changes are updated.
+The automatic welcome confirms receipt of your pull request. Automated checks cover formatting, duplicates, ordering and links. The maintainer reviews submissions and decides whether to merge. Approval can be required again when the proposed changes are updated.
 
 ## Sponsorship
 
