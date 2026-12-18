@@ -22,6 +22,8 @@ Use these sources for discovery. Verify the specific feature against the publish
 
 ## Submitting a change
 
+Submitting your tool? We appreciate a star if you find this directory valuable. Starring is entirely optional and does not influence acceptance.
+
 1. Search for the tool and its previous names. Choose the section that matches the main task in its quickstart. For example, a tool that creates a patch from a production exception belongs under **Debugging & Fixes**.
 2. Add one product per pull request in alphabetical order. Use a clean HTTPS link with no affiliate codes, redirects through shorteners or tracking parameters.
 3. Write one factual sentence about the task and the result. Avoid rankings, slogans and unsupported claims.
