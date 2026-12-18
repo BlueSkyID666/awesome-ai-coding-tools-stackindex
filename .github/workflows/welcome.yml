@@ -1,20 +1,22 @@
 name: Welcome contributors
 
 on:
-  pull_request_target:
-    types: [opened]
+  workflow_run:
+    workflows: ["Check directory"]
+    types: [requested]
 
-# Use the base branch workflow for forks. Never check out or run PR code here.
+# Use only GitHub metadata. Never check out the PR or download its artifacts.
 permissions:
+  pull-requests: read
   issues: write
 
 concurrency:
-  group: welcome-${{ github.event.pull_request.number }}
+  group: welcome-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 
 jobs:
   welcome:
-    if: github.event.pull_request.user.type == 'User'
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -22,9 +24,18 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.id }}
+          HEAD_REF: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          # Fork runs can have an empty pull_requests array. Match the open PR via the API.
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
+            jq -r --arg repo "$HEAD_REPO" --arg ref "$HEAD_REF" --arg sha "$HEAD_SHA" '
+              .[] | select(.user.type == "User" and (.head.repo.id | tostring) == $repo
+                and .head.ref == $ref and .head.sha == $sha) | .number')
+          [[ "$number" =~ ^[0-9]+$ ]] || exit 0
+
+          comments="repos/$GITHUB_REPOSITORY/issues/$number/comments"
           existing=$(gh api --paginate "$comments?per_page=100" --jq '
             .[] | select(.user.login == "github-actions[bot]" and
               (.body | contains("<!-- stackindex-pr-welcome -->"))) | .id')
